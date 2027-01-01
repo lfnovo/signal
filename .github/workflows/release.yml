@@ -1,4 +1,4 @@
-name: Publish release image
+name: Publish release artifacts
 
 on:
   release:
@@ -6,13 +6,15 @@ on:
 
 permissions:
   contents: read
-  packages: write
-  attestations: write
-  id-token: write
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      attestations: write
+      id-token: write
     steps:
       - uses: actions/checkout@v7
       - uses: docker/setup-qemu-action@v4
@@ -41,3 +43,23 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: mode=max
           sbom: true
+
+  extension:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Package Chrome extension
+        id: package
+        run: |
+          version=$(jq -r .version extension/manifest.json)
+          name="signal-extension-${version}.zip"
+          mkdir -p dist/stage
+          cp -R extension dist/stage/signal-extension
+          (cd dist/stage && zip -r -X "../${name}" signal-extension -x '*.DS_Store')
+          echo "file=dist/${name}" >> "$GITHUB_OUTPUT"
+      - name: Attach extension to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "${{ steps.package.outputs.file }}" --clobber --repo "${{ github.repository }}"
