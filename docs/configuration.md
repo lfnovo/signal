@@ -150,3 +150,26 @@ A página da fonte também mostra a etapa e a mensagem original com essa proteç
 Depois de corrigir a configuração, use Retry. Falhas anteriores continuam com a mensagem
 antiga até uma nova tentativa. A versão 0.1.6 melhora o diagnóstico; não altera modelos nem
 reprocessa automaticamente o acervo.
+
+## Extensão Chrome com servidor remoto
+
+A extensão 0.2.0 aceita uma origem HTTPS sem caminho e um token de captura criado em
+**Connections**. Em **Settings**, salve os dois campos e autorize o acesso ao host solicitado
+pelo Chrome. Apenas HTTP em localhost/127.0.0.1 é aceito sem TLS. Tokens ficam em
+`chrome.storage.local`, não são sincronizados, e são enviados no header Authorization.
+Cookies do navegador não são enviados e redirects da API são rejeitados.
+
+A instalação é independente do Docker. Cada GitHub Release anexa
+`signal-extension-<versão>.zip`, gerado pelo workflow `release.yml` a partir de `extension/`;
+a versão no nome é a do `manifest.json`, separada da versão do servidor. Em qualquer máquina,
+baixe o zip, descompacte numa pasta fixa (por exemplo `~/signal-extension`), ative o modo
+desenvolvedor em `chrome://extensions` e use **Carregar sem compactação** nessa pasta. Também
+é possível carregar a pasta `extension/` de um clone do repositório.
+
+Para atualizar, substitua os arquivos na mesma pasta e clique em **Recarregar** em
+**Signal — Save a find**. O Chrome identifica extensões sem compactação pela pasta: carregar
+outra pasta cria uma nova cópia, e a URL e o token precisam ser configurados de novo.
+Confira a versão **0.2.0** e abra Settings para revisar a URL e o token.
+Erros 401/403 pedem a revisão do token; falta de permissão de site ou falha de rede não gera
+confirmação de captura. Nenhuma atualização do servidor é necessária se ele já suporta tokens
+de captura (0.1.5 ou posterior).

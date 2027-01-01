@@ -141,12 +141,30 @@ Click **Regenerate** beside **The Short Version** to refresh a summary and its t
 
 ## Chrome extension
 
-1. Open `chrome://extensions` and enable **Developer mode**.
-2. Click **Load unpacked** and select this project’s `extension/` directory.
-3. Keep `uv run signal serve` running, open an HTTP/HTTPS page and click the extension.
-4. Click **Save it**.
+1. Get the extension files: download `signal-extension-<version>.zip` from the latest
+   [GitHub release](https://github.com/lfnovo/signal/releases) and unzip it into a folder you
+   keep (for example `~/signal-extension`), or use this repository’s `extension/` directory.
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Click **Load unpacked** and select that folder.
+4. Keep Signal running, open an HTTP/HTTPS page and click the extension.
+5. Click **Save it**.
 
-The default address is `http://127.0.0.1:8020`. Use the extension’s **Settings** page to change the local port. It sends only the URL, not browser cookies or the authenticated page contents. After updating extension files, click **Reload** in Chrome’s extensions page.
+Each release attaches the zip; the file name carries the extension’s own version, which is
+independent of the server version. To update, replace the files in the same folder and click
+**Reload**: Chrome identifies an unpacked extension by its folder, so loading a different
+folder installs a new copy and its settings must be entered again.
+
+The default address is `http://127.0.0.1:8020`. For a hosted instance, open the extension’s
+**Settings**, enter the HTTPS origin (without a path), and paste a capture token created in
+Signal → **Connections**. Chrome requests access only to the selected HTTPS host when you save.
+The token is stored locally in the extension and sent only as an Authorization header; it is
+not your Signal password. Local HTTP remains supported for localhost/127.0.0.1; a token is
+optional only when the local server has no password.
+
+The extension sends only the URL, not browser cookies or authenticated page contents, and
+reports authentication failures instead of claiming a save. After updating extension files,
+click **Reload** in `chrome://extensions` and reopen Settings. Extension version **0.2.0** adds
+hosted capture; updating the server container alone does not update the unpacked extension.
 
 ## Development
 
