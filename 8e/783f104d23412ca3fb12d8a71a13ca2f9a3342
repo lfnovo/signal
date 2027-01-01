@@ -1,0 +1,19 @@
+.github/workflows/release.yml
+  s_442bd35e3413e8::t_7f922d17c08098 1,13-17,46-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8e783f104d23412ca3fb12d8a71a13ca2f9a3342",
+  "prompts": {},
+  "sessions": {
+    "s_442bd35e3413e8": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "41219d22-8beb-4731-bbd4-bb2efb3826ee",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Luis Novo <lfnovo@gmail.com>"
+    }
+  }
+}
